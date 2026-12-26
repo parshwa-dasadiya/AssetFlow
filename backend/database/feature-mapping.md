@@ -34,40 +34,44 @@ flowchart LR
 
 ```text
 AssetFlow-main/
-├── app.js                     # Express app setup, CORS, JSON parser, route mounting
-├── server.js                  # Entry point: checks DB connection, starts HTTP server
-├── setup_db.js                # Initializes assetflow_db with schema.sql + seed.sql
-├── vite.config.js             # Vite + React SWC config
 ├── package.json               # Scripts & dependencies
-├── index.html                 # HTML root (loads Tailwind CSS CDN + /src/main.jsx)
-├── config/
-│   └── db.js                  # MySQL2 connection pool
-├── database/
-│   ├── schema.sql             # 14 InnoDB tables, foreign keys, enums, indexes
-│   ├── seed.sql               # Seeded roles, departments, categories, users, assets, etc.
-│   ├── feature-mapping.md     # This document
-│   └── README.md              # Empty placeholder
-├── middleware/
-│   ├── requireAuth.js         # Verifies Bearer JWT token using process.env.JWT_SECRET
-│   ├── requireRole.js         # Single-role authorization guard
-│   ├── requireRoles.js        # Multi-role authorization guard
-│   └── errorHandler.js        # Global Express error handler
-├── utils/
-│   └── apiResponse.js         # Standardized successResponse / errorResponse helpers
-├── routes/                    # 12 Express route files
-├── controllers/               # 11 controller files (notificationRoutes queries DB inline)
-├── models/                    # 9 data-access model files
-└── src/
-    ├── main.jsx               # React DOM entry point
-    ├── App.jsx                # Root router switching Login vs Dashboard
-    ├── index.css              # Design tokens, KPI cards (incl. black .kpi-violet), layout styles
-    ├── api/client.js          # Fetch wrapper + Bearer token + localStorage helpers
-    ├── context/
-    │   └── MockDataContext.jsx# Global state, IST time helpers, API integration
-    ├── app/                   # AppShell, Sidebar, Topbar, PageTransition
-    ├── components/            # Shared components + modals/
-    │   └── modals/            # BaseModal, AllocationModal, BookingModal, MaintenanceModal
-    └── pages/                 # Login, Dashboard, OrgSetup, AssetDirectory, AllocationsPage,
+├── .env.example               # Environment variable template
+├── README.md                  # Quick start & project overview
+├── backend/
+│   ├── app.js                 # Express app setup, CORS, JSON parser, route mounting
+│   ├── server.js              # Entry point: checks DB connection, starts HTTP server
+│   ├── setup_db.js            # Initializes assetflow_db with schema.sql + seed.sql
+│   ├── config/
+│   │   └── db.js              # MySQL2 connection pool
+│   ├── database/
+│   │   ├── schema.sql         # 14 InnoDB tables, foreign keys, enums, indexes
+│   │   ├── seed.sql           # Seeded roles, departments, categories, users, assets, etc.
+│   │   ├── feature-mapping.md # This document
+│   │   └── README.md          # Empty placeholder
+│   ├── middleware/
+│   │   ├── requireAuth.js     # Verifies Bearer JWT token using process.env.JWT_SECRET
+│   │   ├── requireRole.js     # Single-role authorization guard
+│   │   ├── requireRoles.js    # Multi-role authorization guard
+│   │   └── errorHandler.js    # Global Express error handler
+│   ├── utils/
+│   │   └── apiResponse.js     # Standardized successResponse / errorResponse helpers
+│   ├── routes/                # 12 Express route files
+│   ├── controllers/           # 11 controller files (notificationRoutes queries DB inline)
+│   └── models/                # 9 data-access model files
+└── frontend/
+    ├── index.html             # HTML root (loads Tailwind CSS CDN + /src/main.jsx)
+    ├── vite.config.js         # Vite + React SWC config (envDir: '..')
+    └── src/
+        ├── main.jsx           # React DOM entry point
+        ├── App.jsx            # Root router switching Login vs Dashboard
+        ├── index.css          # Design tokens, KPI cards, layout styles
+        ├── api/client.js      # Fetch wrapper + Bearer token + localStorage helpers
+        ├── context/
+        │   └── MockDataContext.jsx # Global state, IST time helpers, API integration
+        ├── app/               # AppShell, Sidebar, Topbar, PageTransition
+        ├── components/        # Shared components + modals/
+        │   └── modals/        # BaseModal, AllocationModal, BookingModal, MaintenanceModal
+        └── pages/             # Login, Dashboard, OrgSetup, AssetDirectory, AllocationsPage,
                                # BookingsPage, MaintenancePage, AuditPage, ReportsPage,
                                # NotificationsPage
 ```
@@ -322,7 +326,7 @@ VITE_API_URL=http://localhost:5001/api
 # One-time setup
 npm install
 brew services start mysql
-node setup_db.js
+npm run setup:db
 
 # Terminal 1: Backend API (http://localhost:5001/api)
 npm run dev
@@ -330,7 +334,7 @@ npm run dev
 # Terminal 2: Frontend UI (http://localhost:5173/)
 npm run frontend:dev
 
-# Optional production frontend build (updates dist/)
+# Optional production frontend build (outputs to frontend/dist/)
 npm run frontend:build
 ```
 
